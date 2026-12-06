@@ -182,7 +182,7 @@
           class="flex items-center gap-2 bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 hover:bg-indigo-600/30 px-3 py-1.5 rounded-lg text-sm font-medium transition"
         >
           <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Formulario (30)</span>
+          <span class="hidden sm:inline">Formulario (37)</span>
         </button>
       </div>
     </header>
@@ -541,7 +541,7 @@
               <span
                 id="quiz-score"
                 class="text-xs font-bold bg-slate-900 px-3 py-1 rounded-full text-emerald-400 border border-slate-700"
-                >Puntaje: 0 / 3</span
+                >Puntaje: 0 / 9</span
               >
             </div>
 
@@ -604,7 +604,7 @@
           <div class="flex items-center gap-2">
             <i data-lucide="book-open" class="w-5 h-5 text-indigo-400"></i>
             <h3 class="text-base font-bold text-white">
-              Formulario Oficial de Integrales (30 Fórmulas)
+              Formulario Oficial de Integrales (37 Fórmulas)
             </h3>
           </div>
           <button
@@ -647,7 +647,7 @@
             onclick="filterFormulas('special')"
             class="formula-filter-btn px-3 py-1 rounded-lg bg-slate-700 text-slate-300 font-medium hover:bg-slate-600"
           >
-            Especiales / Racionales (26-30)
+            Especiales / Racionales y aplicaciones (26-37)
           </button>
         </div>
 
@@ -662,7 +662,7 @@
 
     <!-- JavaScript Data and Logic -->
     <script>
-      // 30 FORMULAS DATA
+      // 37 FORMULAS DATA
       const FORMULAS = [
         { id: 1, cat: "basic", tex: "\\int dx = \\int 1 dx = x + C" },
         { id: 2, cat: "basic", tex: "\\int k dx = k \\int dx = kx + C" },
@@ -781,6 +781,41 @@
           id: 30,
           cat: "special",
           tex: "\\int \\frac{du}{u^2 - a^2} = \\frac{1}{2a} \\ln\\left|\\frac{u-a}{u+a}\\right| + C",
+        },
+        {
+          id: 31,
+          cat: "special",
+          tex: "\\frac{P(x)}{(x-r_1)\\cdots(x-r_n)} = \\frac{A_1}{x-r_1} + \\cdots + \\frac{A_n}{x-r_n}",
+        },
+        {
+          id: 32,
+          cat: "special",
+          tex: "\\int \\frac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + C",
+        },
+        {
+          id: 33,
+          cat: "special",
+          tex: "\\frac{d}{dx}\\left(-\\frac{x}{x^2+1}\\right)=\\frac{x^2-1}{(x^2+1)^2},\\quad \\frac{d}{dx}\\left(\\frac{1}{x^2+1}\\right)=-\\frac{2x}{(x^2+1)^2}",
+        },
+        {
+          id: 34,
+          cat: "special",
+          tex: "\\int_a^b f(x)\\,dx = F(b)-F(a),\\quad F'(x)=f(x)",
+        },
+        {
+          id: 35,
+          cat: "special",
+          tex: "f\\text{ impar}:\\;\\int_{-a}^{a} f(x)\\,dx=0,\\qquad f\\text{ par}:\\;\\int_{-a}^{a} f(x)\\,dx=2\\int_0^a f(x)\\,dx",
+        },
+        {
+          id: 36,
+          cat: "special",
+          tex: "A=\\int_a^b [\\text{curva superior}-\\text{curva inferior}]\\,dx",
+        },
+        {
+          id: 37,
+          cat: "special",
+          tex: "A=\\int_c^d [\\text{curva derecha}-\\text{curva izquierda}]\\,dy",
         },
       ];
 
@@ -1324,9 +1359,249 @@
             },
           ],
         },
+        {
+          id: 5,
+          title: "Tarea U4 — Integrales racionales",
+          tabTitle: "U4 Racionales",
+          prof: "Tarea 1 CA · Último parcial",
+          exercises: [
+            {
+              id: "5a",
+              label: "#7",
+              tex: "\\int \\frac{2x+5}{x^2+5x+6}\\,dx",
+              trick: "Reconocer la derivada del denominador",
+              hint: "Compara el numerador con la derivada de $x^2+5x+6$. Si coinciden, usa la regla logarítmica.",
+              steps: [
+                {
+                  title: "Paso 1: Revisar el denominador",
+                  desc: "El denominador se factoriza y su derivada coincide exactamente con el numerador.",
+                  math: "x^2+5x+6=(x+2)(x+3),\\qquad \\frac{d}{dx}(x^2+5x+6)=2x+5",
+                  formulaRef: 32,
+                },
+                {
+                  title: "Paso 2: Aplicar la regla logarítmica",
+                  desc: "Con la forma $f'(x)/f(x)$, integramos como el logaritmo natural del valor absoluto de $f(x)$.",
+                  math: "\\int \\frac{2x+5}{x^2+5x+6}\\,dx=\\ln|x^2+5x+6|+C",
+                  formulaRef: 32,
+                },
+                {
+                  title: "Paso 3: Confirmar derivando",
+                  desc: "La derivada del resultado recupera el integrando; el valor absoluto también contempla los intervalos donde el denominador es negativo.",
+                  math: "\\frac{d}{dx}\\ln|x^2+5x+6|=\\frac{2x+5}{x^2+5x+6},\\qquad \\mathbf{\\int \\frac{2x+5}{x^2+5x+6}\\,dx=\\ln|x^2+5x+6|+C}",
+                  formulaRef: 32,
+                },
+              ],
+            },
+            {
+              id: "5b",
+              label: "#15",
+              tex: "\\int \\frac{2x^2+3x-6}{(2x+1)(x^2+x-12)}\\,dx",
+              trick: "Factorizar y descomponer en fracciones parciales",
+              hint: "Factoriza todos los factores lineales. Como el numerador tiene menor grado que el denominador, escribe una constante sobre cada factor.",
+              steps: [
+                {
+                  title: "Paso 1: Factorizar el denominador",
+                  desc: "El trinomio se factoriza como dos factores lineales distintos, así que usamos una fracción parcial para cada uno.",
+                  math: "x^2+x-12=(x+4)(x-3),\\qquad (2x+1)(x+4)(x-3)",
+                  formulaRef: 31,
+                },
+                {
+                  title: "Paso 2: Plantear y determinar las constantes",
+                  desc: "Multiplicamos por el denominador común y sustituimos las raíces de cada factor para hallar $A$, $B$ y $C$.",
+                  math: "\\frac{2x^2+3x-6}{(2x+1)(x+4)(x-3)}=\\frac{A}{2x+1}+\\frac{B}{x+4}+\\frac{C}{x-3},\\qquad A=\\frac47,\\;B=\\frac27,\\;C=\\frac37",
+                  formulaRef: 31,
+                },
+                {
+                  title: "Paso 3: Integrar cada fracción",
+                  desc: "Integramos término a término. En el primer logaritmo aparece el factor $1/2$ porque la derivada de $2x+1$ es $2$.",
+                  math: "\\int\\left(\\frac{4/7}{2x+1}+\\frac{2/7}{x+4}+\\frac{3/7}{x-3}\\right)dx=\\frac27\\ln|2x+1|+\\frac27\\ln|x+4|+\\frac37\\ln|x-3|+C",
+                  formulaRef: 32,
+                },
+                {
+                  title: "Paso 4: Confirmar la descomposición",
+                  desc: "Al reunir las fracciones se recupera el numerador original. Por eso esta expresión, y no una combinación con coeficientes iguales, es la antiderivada correcta.",
+                  math: "\\frac47(x+4)(x-3)+\\frac27(2x+1)(x-3)+\\frac37(2x+1)(x+4)=2x^2+3x-6,\\qquad \\mathbf{\\int \\frac{2x^2+3x-6}{(2x+1)(x^2+x-12)}dx=\\frac27\\ln|2x+1|+\\frac27\\ln|x+4|+\\frac37\\ln|x-3|+C}",
+                  formulaRef: 31,
+                },
+              ],
+            },
+            {
+              id: "5c",
+              label: "#41",
+              tex: "\\int \\frac{x^2-2x-1}{(x^2+1)^2}\\,dx",
+              trick: "Separar el numerador en derivadas conocidas",
+              hint: "Separa $x^2-1$ y $-2x$: ambos aparecen al derivar expresiones con denominador $x^2+1$.",
+              steps: [
+                {
+                  title: "Paso 1: Separar el numerador",
+                  desc: "Reescribimos el numerador para reconocer dos derivadas que comparten el denominador al cuadrado.",
+                  math: "\\frac{x^2-2x-1}{(x^2+1)^2}=\\frac{x^2-1}{(x^2+1)^2}-\\frac{2x}{(x^2+1)^2}",
+                  formulaRef: 33,
+                },
+                {
+                  title: "Paso 2: Reconocer las derivadas",
+                  desc: "La primera fracción es la derivada de $-x/(x^2+1)$ y la segunda, la derivada de $1/(x^2+1)$.",
+                  math: "\\frac{d}{dx}\\left(-\\frac{x}{x^2+1}\\right)=\\frac{x^2-1}{(x^2+1)^2},\\qquad \\frac{d}{dx}\\left(\\frac{1}{x^2+1}\\right)=-\\frac{2x}{(x^2+1)^2}",
+                  formulaRef: 33,
+                },
+                {
+                  title: "Paso 3: Integrar y comprobar",
+                  desc: "Sumamos las dos funciones y derivamos el cociente final. La respuesta impresa en el PDF, $-(x+1)/(x^2+1)$, no deriva al integrando indicado; el signo correcto produce $(1-x)/(x^2+1)$.",
+                  math: "\\mathbf{\\int \\frac{x^2-2x-1}{(x^2+1)^2}\\,dx=-\\frac{x}{x^2+1}+\\frac{1}{x^2+1}+C=\\frac{1-x}{x^2+1}+C},\\qquad \\frac{d}{dx}\\left(\\frac{1-x}{x^2+1}\\right)=\\frac{x^2-2x-1}{(x^2+1)^2}",
+                  formulaRef: 33,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 6,
+          title: "Tarea U4 — Integrales definidas",
+          tabTitle: "U4 Definidas",
+          prof: "Tarea 1 CA · Último parcial",
+          exercises: [
+            {
+              id: "6a",
+              label: "#3",
+              tex: "\\int_{-1}^{1}(4t^3-2t)\\,dt",
+              trick: "Usar simetría impar y verificar con el TFC",
+              hint: "Comprueba si $f(-t)=-f(t)$. La función impar tiene integral nula en límites simétricos.",
+              steps: [
+                {
+                  title: "Paso 1: Comprobar la simetría",
+                  desc: "Tanto $t^3$ como $t$ son funciones impares, así que su combinación también lo es.",
+                  math: "f(-t)=4(-t)^3-2(-t)=-(4t^3-2t)=-f(t)",
+                  formulaRef: 35,
+                },
+                {
+                  title: "Paso 2: Aplicar la propiedad",
+                  desc: "Los límites son simétricos respecto de cero; las áreas con signo se cancelan.",
+                  math: "\\int_{-1}^{1}(4t^3-2t)\\,dt=0",
+                  formulaRef: 35,
+                },
+                {
+                  title: "Paso 3: Confirmar evaluando la primitiva",
+                  desc: "La evaluación directa con el teorema fundamental da el mismo resultado.",
+                  math: "F(t)=t^4-t^2,\\qquad F(1)-F(-1)=0-0=0,\\qquad \\mathbf{\\int_{-1}^{1}(4t^3-2t)\\,dt=0}",
+                  formulaRef: 34,
+                },
+              ],
+            },
+            {
+              id: "6b",
+              label: "#6",
+              tex: "\\int_{0}^{\\pi}\\cos\\left(\\frac{x}{2}\\right)\\,dx",
+              trick: "Compensar la constante de la regla de la cadena",
+              hint: "La derivada de $\\sin(x/2)$ introduce un factor $1/2$; multiplícala por $2$ antes de evaluar los límites.",
+              steps: [
+                {
+                  title: "Paso 1: Encontrar una primitiva",
+                  desc: "La regla de la cadena indica que la primitiva de $\\cos(x/2)$ es $2\\sin(x/2)$.",
+                  math: "\\frac{d}{dx}\\left[2\\sin\\left(\\frac{x}{2}\\right)\\right]=2\\cos\\left(\\frac{x}{2}\\right)\\cdot\\frac12=\\cos\\left(\\frac{x}{2}\\right)",
+                  formulaRef: 17,
+                },
+                {
+                  title: "Paso 2: Evaluar entre los límites",
+                  desc: "Aplicamos $F(\\pi)-F(0)$; no se añade constante de integración en una integral definida.",
+                  math: "\\left[2\\sin\\left(\\frac{x}{2}\\right)\\right]_0^{\\pi}=2\\sin\\left(\\frac{\\pi}{2}\\right)-2\\sin(0)=2,\\qquad \\mathbf{\\int_0^{\\pi}\\cos\\left(\\frac{x}{2}\\right)dx=2}",
+                  formulaRef: 34,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 7,
+          title: "Tarea U4 — Áreas entre curvas",
+          tabTitle: "U4 Áreas",
+          prof: "Tarea 1 CA · Último parcial",
+          exercises: [
+            {
+              id: "7a",
+              label: "#1",
+              tex: "f(x)=x^2+2x+1,\\qquad g(x)=3x+3",
+              trick: "Área vertical: curva superior menos inferior",
+              hint: "Primero encuentra las intersecciones. En el intervalo cerrado, compara las funciones para ordenar superior menos inferior.",
+              steps: [
+                {
+                  title: "Paso 1: Encontrar los puntos de intersección",
+                  desc: "Igualamos las funciones y factorizamos la ecuación cuadrática.",
+                  math: "x^2+2x+1=3x+3\\implies x^2-x-2=0\\implies (x-2)(x+1)=0,\\quad x=-1,2",
+                  formulaRef: 36,
+                },
+                {
+                  title: "Paso 2: Identificar la función superior",
+                  desc: "En un punto interior, por ejemplo $x=0$, $g(0)=3$ y $f(0)=1$; por tanto, $g$ queda arriba entre las intersecciones.",
+                  math: "g(x)-f(x)=3x+3-(x^2+2x+1)=-x^2+x+2",
+                  formulaRef: 36,
+                },
+                {
+                  title: "Paso 3: Integrar la diferencia",
+                  desc: "Calculamos el área como superior menos inferior y evaluamos la primitiva en $-1$ y $2$.",
+                  math: "A=\\int_{-1}^{2}(-x^2+x+2)\\,dx=\\left[-\\frac{x^3}{3}+\\frac{x^2}{2}+2x\\right]_{-1}^{2}=\\frac92,\\qquad \\mathbf{A=\\frac92\\,u^2}",
+                  formulaRef: 36,
+                },
+              ],
+            },
+            {
+              id: "7b",
+              label: "#11",
+              tex: "x=f(y)=y(2-y),\\qquad x=g(y)=-y",
+              trick: "Área horizontal: curva derecha menos izquierda",
+              hint: "Como $x$ está dado en función de $y$, integra respecto de $y$ y resta derecha menos izquierda.",
+              steps: [
+                {
+                  title: "Paso 1: Encontrar las intersecciones",
+                  desc: "Igualamos las expresiones de $x$ para obtener los límites verticales de la región.",
+                  math: "y(2-y)=-y\\implies 3y-y^2=0\\implies y(3-y)=0,\\quad y=0,3",
+                  formulaRef: 37,
+                },
+                {
+                  title: "Paso 2: Determinar derecha e izquierda",
+                  desc: "En $y=1$, $f(1)=1$ y $g(1)=-1$; así, $f(y)$ es la curva derecha y $g(y)$ la izquierda.",
+                  math: "f(y)-g(y)=y(2-y)-(-y)=3y-y^2",
+                  formulaRef: 37,
+                },
+                {
+                  title: "Paso 3: Integrar respecto de $y$",
+                  desc: "Sumamos los anchos horizontales desde $y=0$ hasta $y=3$.",
+                  math: "A=\\int_0^3(3y-y^2)\\,dy=\\left[\\frac{3y^2}{2}-\\frac{y^3}{3}\\right]_0^3=\\frac92,\\qquad \\mathbf{A=\\frac92\\,u^2}",
+                  formulaRef: 37,
+                },
+              ],
+            },
+            {
+              id: "7c",
+              label: "#17",
+              tex: "y=1+\\sqrt{x},\\qquad y=\\frac{x+3}{3}",
+              trick: "Área vertical con una intersección que exige elevar al cuadrado",
+              hint: "Al resolver la intersección, conserva la condición $x\\ge0$ de la raíz y verifica qué curva está arriba dentro de la región.",
+              steps: [
+                {
+                  title: "Paso 1: Encontrar los límites",
+                  desc: "Igualamos las curvas, aislamos $\\sqrt{x}$ y resolvemos respetando su dominio.",
+                  math: "1+\\sqrt{x}=\\frac{x+3}{3}\\implies \\sqrt{x}=\\frac{x}{3}\\implies x=0,9",
+                  formulaRef: 36,
+                },
+                {
+                  title: "Paso 2: Ordenar las curvas",
+                  desc: "Entre $0$ y $9$, $\\sqrt{x}\\ge x/3$, de modo que $1+\\sqrt{x}$ es la curva superior.",
+                  math: "\\left(1+\\sqrt{x}\\right)-\\frac{x+3}{3}=\\sqrt{x}-\\frac{x}{3}",
+                  formulaRef: 36,
+                },
+                {
+                  title: "Paso 3: Calcular el área",
+                  desc: "Integramos la curva superior menos la inferior y confirmamos la respuesta de la hoja.",
+                  math: "A=\\int_0^9\\left(\\sqrt{x}-\\frac{x}{3}\\right)dx=\\left[\\frac23x^{3/2}-\\frac{x^2}{6}\\right]_0^9=\\frac92,\\qquad \\mathbf{A=\\frac92\\,u^2}",
+                  formulaRef: 36,
+                },
+              ],
+            },
+          ],
+        },
       ];
 
-      // Recommended video resources from the Calculus notebook
+      // Recommended video resources for the listed techniques
       const VIDEO_RESOURCES = {
         substitutionIntro: {
           title: "Integración por sustitución | Introducción",
@@ -1382,6 +1657,34 @@
           title: "Integrales por Sustitución - Cambio de variable | Ejemplo 4",
           url: "https://www.youtube.com/watch?v=aRLFeSJK4x4",
         },
+        partialFractionsIntro: {
+          title: "Integración por Fracciones Parciales | Introducción",
+          url: "https://www.youtube.com/watch?v=6pFmUh41jsQ",
+        },
+        partialFractionsLinearExample8: {
+          title: "Fracciones parciales | Ejemplo 8: factores lineales diferentes",
+          url: "https://www.youtube.com/watch?v=__LlHVxRuD8",
+        },
+        partialFractionsLinearExample6: {
+          title: "Fracciones parciales | Ejemplo 6: tres factores lineales diferentes",
+          url: "https://www.youtube.com/watch?v=ofGxwE9X3xU",
+        },
+        definiteIntegralIntro: {
+          title: "Aprende a integrar — La integral definida",
+          url: "https://www.youtube.com/watch?v=cT0368kDLPM",
+        },
+        oddFunctionIntegral: {
+          title: "Integral definida de una función impar",
+          url: "https://www.youtube.com/watch?v=xxkZ6-pRApg",
+        },
+        areaBetweenCurves: {
+          title: "Área entre dos funciones | Khan Academy en Español",
+          url: "https://www.youtube.com/watch?v=yGNCLy1bUQU",
+        },
+        horizontalAreaBetweenCurves: {
+          title: "Área entre curvas respecto de y | Cálculo Integral",
+          url: "https://www.youtube.com/watch?v=xDzZXV9Xa2A",
+        },
       };
 
       const RECOMMENDED_VIDEOS_BY_EXERCISE = {
@@ -1403,6 +1706,13 @@
         "4d": ["rootSubstitutionExample7", "substitutionIntro"],
         "4e": ["squareBinomial", "polynomialProductExample2"],
         "4f": ["rootSubstitutionExample10", "substitutionExample4"],
+        "5a": ["partialFractionsIntro"],
+        "5b": ["partialFractionsLinearExample8", "partialFractionsLinearExample6"],
+        "6a": ["oddFunctionIntegral", "definiteIntegralIntro"],
+        "6b": ["definiteIntegralIntro"],
+        "7a": ["areaBetweenCurves"],
+        "7b": ["horizontalAreaBetweenCurves"],
+        "7c": ["areaBetweenCurves"],
       };
 
       // QUIZ DATA
@@ -1492,6 +1802,180 @@
             },
           ],
         },
+        {
+          math: "\\frac{2x^2+3x-6}{(2x+1)(x^2+x-12)}",
+          options: [
+            {
+              text: "$\\frac{4/7}{2x+1}+\\frac{2/7}{x+4}+\\frac{3/7}{x-3}$",
+              correct: true,
+              explain:
+                "Correcto. Al reunir las fracciones se recupera $2x^2+3x-6$ sobre el denominador factorizado.",
+            },
+            {
+              text: "$\\frac{1}{2x+1}+\\frac{1}{x+4}+\\frac{1}{x-3}$",
+              correct: false,
+              explain:
+                "Los coeficientes no se pueden asumir iguales; hay que resolverlos usando el numerador original.",
+            },
+            {
+              text: "$\\frac{2x^2+3x-6}{2x+1}+\\frac{1}{(x+4)(x-3)}$",
+              correct: false,
+              explain:
+                "La descomposición debe tener una fracción por cada factor lineal del denominador.",
+            },
+            {
+              text: "$\\frac{4/7}{x+1/2}+\\frac{2/7}{x+4}+\\frac{3/7}{x-3}$",
+              correct: false,
+              explain:
+                "El primer término debe conservar el factor $2x+1$; cambiarlo por $x+1/2$ cambia la fracción por un factor de $2$.",
+            },
+          ],
+        },
+        {
+          math: "\\int \\frac{x^2-2x-1}{(x^2+1)^2}\\,dx",
+          options: [
+            {
+              text: "$\\frac{1-x}{x^2+1}+C$",
+              correct: true,
+              explain:
+                "Correcto. Su derivada es exactamente $(x^2-2x-1)/(x^2+1)^2$.",
+            },
+            {
+              text: "$-\\frac{x+1}{x^2+1}+C$",
+              correct: false,
+              explain:
+                "Al derivarlo, el término lineal queda con signo positivo; no coincide con el $-2x$ del integrando.",
+            },
+            {
+              text: "$\\ln(x^2+1)+C$",
+              correct: false,
+              explain:
+                "La derivada de este logaritmo tiene denominador $x^2+1$, no $(x^2+1)^2$.",
+            },
+            {
+              text: "$\\frac{x-1}{x^2+1}+C$",
+              correct: false,
+              explain:
+                "Cambiar el signo del numerador cambia también el signo de la derivada.",
+            },
+          ],
+        },
+        {
+          math: "\\int_{-1}^{1}(4t^3-2t)\\,dt",
+          options: [
+            {
+              text: "$0$",
+              correct: true,
+              explain:
+                "Correcto. El integrando es impar y los límites son simétricos; también $F(1)-F(-1)=0$.",
+            },
+            {
+              text: "$2$",
+              correct: false,
+              explain:
+                "La función cambia de signo en lados opuestos de cero, así que las contribuciones se cancelan.",
+            },
+            {
+              text: "$-2$",
+              correct: false,
+              explain:
+                "La integral no es negativa: por simetría impar, su valor total es cero.",
+            },
+            {
+              text: "$4$",
+              correct: false,
+              explain:
+                "No se suman los valores absolutos de las áreas; la integral definida conserva signo.",
+            },
+          ],
+        },
+        {
+          math: "\\int_0^{\\pi}\\cos\\left(\\frac{x}{2}\\right)\\,dx",
+          options: [
+            {
+              text: "$2$",
+              correct: true,
+              explain:
+                "Correcto. Una primitiva es $2\\sin(x/2)$ y al evaluar de $0$ a $\\pi$ se obtiene $2$.",
+            },
+            {
+              text: "$1$",
+              correct: false,
+              explain:
+                "Falta el factor $2$ que compensa el $1/2$ de la regla de la cadena.",
+            },
+            {
+              text: "$0$",
+              correct: false,
+              explain:
+                "Los extremos de la primitiva son distintos: $2\\sin(\\pi/2)=2$ y $2\\sin(0)=0$.",
+            },
+            {
+              text: "$-2$",
+              correct: false,
+              explain:
+                "La función coseno es no negativa en los argumentos de $0$ a $\\pi/2$, así que el área con signo es positiva.",
+            },
+          ],
+        },
+        {
+          math: "f(x)=x^2+2x+1,\\quad g(x)=3x+3,\\quad -1\\le x\\le2",
+          options: [
+            {
+              text: "$g(x)$ está arriba y $A=\\int_{-1}^{2}[g(x)-f(x)]\\,dx$",
+              correct: true,
+              explain:
+                "Correcto. Por ejemplo, en $x=0$, $g(0)=3>f(0)=1$; para área vertical se resta superior menos inferior.",
+            },
+            {
+              text: "$f(x)$ está arriba y $A=\\int_{-1}^{2}[f(x)-g(x)]\\,dx$",
+              correct: false,
+              explain:
+                "El punto de prueba $x=0$ demuestra que $g$ está arriba en el intervalo.",
+            },
+            {
+              text: "$A=\\int_{-1}^{2}[f(x)+g(x)]\\,dx$",
+              correct: false,
+              explain:
+                "El área entre curvas usa la diferencia vertical, no la suma.",
+            },
+            {
+              text: "$A=\\int_{2}^{-1}[g(x)-f(x)]\\,dx$",
+              correct: false,
+              explain:
+                "Invertir los límites cambia el signo; los límites deben ir del menor punto de intersección al mayor.",
+            },
+          ],
+        },
+        {
+          math: "x=f(y)=y(2-y),\\quad x=g(y)=-y,\\quad 0\\le y\\le3",
+          options: [
+            {
+              text: "$A=\\int_0^3[f(y)-g(y)]\\,dy=\\frac92$",
+              correct: true,
+              explain:
+                "Correcto. En $y=1$, $f(1)=1$ está a la derecha de $g(1)=-1$; el ancho es derecha menos izquierda.",
+            },
+            {
+              text: "$A=\\int_0^3[g(y)-f(y)]\\,dy=\\frac92$",
+              correct: false,
+              explain:
+                "Ese orden da un área con signo negativa; para integrar en $y$ se resta derecha menos izquierda.",
+            },
+            {
+              text: "$A=\\int_0^3[f(y)+g(y)]\\,dy$",
+              correct: false,
+              explain:
+                "El ancho horizontal es la distancia entre las curvas, por eso se usa una diferencia.",
+            },
+            {
+              text: "$A=\\int_{-1}^{1}[f(y)-g(y)]\\,dy$",
+              correct: false,
+              explain:
+                "Los límites son las intersecciones en $y$, que ocurren en $0$ y $3$.",
+            },
+          ],
+        },
       ];
 
       // STATE VARIABLES
@@ -1572,7 +2056,7 @@
         container.innerHTML = EXAMS_DATA.map(
           (exam, idx) => `
                 <button onclick="selectExam(${idx})" id="exam-tab-${idx}" class="py-1.5 px-2 rounded-md text-xs font-bold transition text-center ${idx === 0 ? "bg-blue-600 text-white shadow" : "text-slate-400 hover:text-white hover:bg-slate-800"}">
-                    Examen ${exam.id}
+                    ${exam.tabTitle || `Examen ${exam.id}`}
                 </button>
             `,
         ).join("");
@@ -1669,7 +2153,7 @@
               <i data-lucide="youtube" class="w-4 h-4 text-red-400 shrink-0"></i>
               <div>
                 <h3 class="text-sm font-bold text-slate-100">Videos recomendados</h3>
-                <p class="text-[11px] text-slate-400">Recursos del cuaderno de Cálculo para practicar esta técnica.</p>
+                <p class="text-[11px] text-slate-400">Recursos seleccionados para repasar esta técnica.</p>
               </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -1680,7 +2164,7 @@
                       <i data-lucide="circle-play" class="w-4 h-4 text-red-400 shrink-0"></i>
                       <span class="min-w-0 flex-1">
                         <span class="block text-xs font-medium leading-relaxed">${video.title}</span>
-                        <span class="mt-1 block text-[10px] text-slate-400">Abrir en YouTube</span>
+                        <span class="mt-1 block text-[10px] text-slate-400">Abrir video recomendado</span>
                       </span>
                       <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
                     </a>

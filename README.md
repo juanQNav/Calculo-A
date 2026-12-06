@@ -8,11 +8,11 @@ A Spanish-language static web app for practicing integral calculus with step-by-
 
 ## Features
 
-- **18 worked exercises** across four exams, with interactive solution steps.
-- **A 30-formula reference sheet** organized by topic.
+- **26 worked exercises** across seven practice sets, with interactive solution steps.
+- **A 37-formula reference sheet** organized by topic.
 - **Strategies and patterns** for recognizing integration techniques.
-- **Quizzes** for practicing substitution choices.
-- **Exercise-specific video recommendations** selected from the Calculus NotebookLM notebook and linked to YouTube.
+- **A nine-question quiz** for practicing substitution, rational integration, definite integrals, and areas between curves.
+- **Exercise-specific video recommendations** linked to YouTube.
 
 ## How to use
 
