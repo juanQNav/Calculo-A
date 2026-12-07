@@ -8,11 +8,12 @@ A Spanish-language static web app for practicing integral calculus with step-by-
 
 ## Features
 
-- **26 worked exercises** across seven practice sets, with interactive solution steps.
+- **31 worked exercises** across eight practice sets, with interactive solution steps.
 - **A 37-formula reference sheet** organized by topic.
 - **Strategies and patterns** for recognizing integration techniques.
-- **A nine-question quiz** for practicing substitution, rational integration, definite integrals, and areas between curves.
+- **A 14-question quiz** for practicing substitution, rational integration, definite integrals, and areas between curves.
 - **Exercise-specific video recommendations** linked to YouTube.
+- **A fourth-exam solution set** with detailed derivations and SVG diagrams for the area problems.
 
 ## How to use
 

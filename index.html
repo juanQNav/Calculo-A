@@ -517,13 +517,13 @@
       >
         <div class="max-w-3xl mx-auto space-y-6">
           <div>
-            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-              <i data-lucide="gamepad-2" class="w-7 h-7 text-emerald-400"></i>
-              Autoevaluación e Identificación de $u$
+              <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="gamepad-2" class="w-7 h-7 text-emerald-400"></i>
+              Autoevaluación de Cálculo Integral
             </h2>
             <p class="text-slate-400 text-sm mt-1">
-              Practica el paso crítico más importante de los exámenes:
-              identificar la sustitución correcta.
+              Practica las decisiones clave de los exámenes: elegir un método,
+              integrar y plantear áreas correctamente.
             </p>
           </div>
 
@@ -541,7 +541,7 @@
               <span
                 id="quiz-score"
                 class="text-xs font-bold bg-slate-900 px-3 py-1 rounded-full text-emerald-400 border border-slate-700"
-                >Puntaje: 0 / 9</span
+                >Puntaje: 0 / 14</span
               >
             </div>
 
@@ -1599,6 +1599,238 @@
             },
           ],
         },
+        {
+          id: 8,
+          title: "Examen 4to parcial",
+          tabTitle: "4to parcial",
+          prof: "Foto compartida · Departamento Físico-Matemático",
+          exercises: [
+            {
+              id: "8a",
+              label: "1a)",
+              tex: "\\int \\frac{x}{\\sqrt{2x-x^2}}\\,dx",
+              trick: "Completar el cuadrado y separar el numerador",
+              hint: "Escribe $2x-x^2=1-(x-1)^2$ y $x=(x-1)+1$. Así aparecen una derivada directa y la forma de arco seno.",
+              steps: [
+                {
+                  title: "Paso 1: Completar el cuadrado y revisar la forma",
+                  desc: "El radicando se reescribe alrededor de $x=1$: $2x-x^2=1-(x-1)^2$. Esto muestra que la raíz tiene la forma $\\sqrt{1-u^2}$ después de usar $u=x-1$. Para que el integrando sea real se requiere $0\\lt x\\lt2$; en los extremos la raíz se anula.",
+                  math: "2x-x^2=1-(x-1)^2,\\qquad -1\\lt x-1\\lt 1",
+                  formulaRef: 26,
+                },
+                {
+                  title: "Paso 2: Separar el numerador de manera útil",
+                  desc: "No todo el numerador es la derivada de $2x-x^2$. Lo escribimos como $x=(x-1)+1$: el término $x-1$ se relaciona con la derivada del radicando, y el $1$ restante produce la integral de arco seno.",
+                  math: "\\int\\frac{x}{\\sqrt{2x-x^2}}\\,dx=\\int\\frac{x-1}{\\sqrt{2x-x^2}}\\,dx+\\int\\frac{1}{\\sqrt{1-(x-1)^2}}\\,dx",
+                  formulaRef: 26,
+                },
+                {
+                  title: "Paso 3: Integrar el término que contiene $x-1$",
+                  desc: "Sea $q=2x-x^2$. Entonces $dq=(2-2x)dx=-2(x-1)dx$. Por eso el primer término es $-\\frac12\\int q^{-1/2}dq=-\\sqrt q$. El signo negativo es importante: aparece porque $dq=-2(x-1)dx$.",
+                  math: "\\int\\frac{x-1}{\\sqrt{2x-x^2}}\\,dx=-\\sqrt{2x-x^2}",
+                  formulaRef: 12,
+                },
+                {
+                  title: "Paso 4: Integrar el término de arco seno",
+                  desc: "Ahora usamos $u=x-1$, de modo que $du=dx$. La fórmula $\\int du/\\sqrt{1-u^2}=\\arcsin(u)+C$ da el segundo término.",
+                  math: "\\int\\frac{dx}{\\sqrt{1-(x-1)^2}}=\\arcsin(x-1)",
+                  formulaRef: 26,
+                },
+                {
+                  title: "Paso 5: Reunir y comprobar la respuesta",
+                  desc: "Sumamos los dos resultados. Al derivar $-\\sqrt{2x-x^2}+\\arcsin(x-1)$ se recupera $x/\\sqrt{2x-x^2}$, por lo que ambos términos y el signo quedan confirmados.",
+                  math: "\\mathbf{\\int\\frac{x}{\\sqrt{2x-x^2}}\\,dx=\\arcsin(x-1)-\\sqrt{2x-x^2}+C}",
+                  formulaRef: 26,
+                },
+              ],
+            },
+            {
+              id: "8b",
+              label: "1b)",
+              tex: "\\int\\frac{2x^2+x-8}{x^3+4x}\\,dx",
+              trick: "Fracciones parciales con un factor lineal y uno cuadrático",
+              hint: "Factoriza $x^3+4x=x(x^2+4)$. El factor $x^2+4$ no se factoriza en los reales, así que su numerador parcial debe ser lineal.",
+              steps: [
+                {
+                  title: "Paso 1: Factorizar el denominador",
+                  desc: "Sacamos factor común $x$: $x^3+4x=x(x^2+4)$. La fracción es propia porque el numerador tiene grado 2 y el denominador grado 3. Además, $x^2+4>0$ para todo $x$ real, así que el factor cuadrático no tiene raíces reales.",
+                  math: "x^3+4x=x(x^2+4),\\qquad x\\ne0",
+                  formulaRef: 31,
+                },
+                {
+                  title: "Paso 2: Plantear la descomposición correcta",
+                  desc: "Para el factor lineal escribimos una constante sobre $x$. Para el factor cuadrático irreducible usamos un numerador lineal $Bx+C$; no basta con una constante sobre ese factor.",
+                  math: "\\frac{2x^2+x-8}{x(x^2+4)}=\\frac{A}{x}+\\frac{Bx+C}{x^2+4}",
+                  formulaRef: 31,
+                },
+                {
+                  title: "Paso 3: Encontrar $A$, $B$ y $C$",
+                  desc: "Multiplicamos por $x(x^2+4)$ y comparamos coeficientes de las mismas potencias de $x$. De $4A=-8$ obtenemos $A=-2$; el coeficiente de $x$ da $C=1$; y $A+B=2$ da $B=4$.",
+                  math: "2x^2+x-8=A(x^2+4)+x(Bx+C)=(A+B)x^2+Cx+4A,\\qquad A=-2,\\;B=4,\\;C=1",
+                  formulaRef: 31,
+                },
+                {
+                  title: "Paso 4: Integrar los tres términos",
+                  desc: "La parte $4x/(x^2+4)$ se integra con $u=x^2+4$, $du=2x\\,dx$. La parte $1/(x^2+4)$ usa la fórmula de arco tangente con $a=2$.",
+                  math: "\\int\\left(-\\frac2x+\\frac{4x}{x^2+4}+\\frac1{x^2+4}\\right)dx=-2\\ln|x|+2\\ln(x^2+4)+\\frac12\\arctan\\left(\\frac{x}{2}\\right)+C",
+                  formulaRef: 27,
+                },
+                {
+                  title: "Paso 5: Respuesta y verificación",
+                  desc: "La expresión solo se define en intervalos que no atraviesan $x=0$, porque el integrando original tiene allí una discontinuidad. Al derivar cada logaritmo y el arco tangente se recuperan, respectivamente, los tres términos de la descomposición.",
+                  math: "\\mathbf{\\int\\frac{2x^2+x-8}{x^3+4x}\\,dx=-2\\ln|x|+2\\ln(x^2+4)+\\frac12\\arctan\\left(\\frac{x}{2}\\right)+C}",
+                  formulaRef: 31,
+                },
+              ],
+            },
+            {
+              id: "8c",
+              label: "1c)",
+              tex: "\\int \\csc^3 x\\,\\cot^3 x\\,dx",
+              trick: "Identidad trigonométrica y sustitución $u=\\csc x$",
+              hint: "Separa un factor $\\csc x\\cot x\\,dx$ para formar $du$; convierte el resto con $\\cot^2x=\\csc^2x-1$.",
+              steps: [
+                {
+                  title: "Paso 1: Reconocer el diferencial de la cosecante",
+                  desc: "Como $\\frac{d}{dx}(\\csc x)=-\\csc x\\cot x$, conviene reservar exactamente un factor $\\csc x\\cot x\\,dx$ para el diferencial. Quedan dos potencias de cada función.",
+                  math: "\\csc^3x\\cot^3x=\\csc^2x\\cot^2x\\,(\\csc x\\cot x)",
+                  formulaRef: 21,
+                },
+                {
+                  title: "Paso 2: Usar la identidad pitagórica",
+                  desc: "De $\\csc^2x=1+\\cot^2x$ se obtiene $\\cot^2x=\\csc^2x-1$. Esta sustitución permite expresar el factor restante usando solo la cosecante.",
+                  math: "\\csc^2x\\cot^2x=\\csc^2x(\\csc^2x-1)",
+                  formulaRef: 19,
+                },
+                {
+                  title: "Paso 3: Hacer el cambio de variable",
+                  desc: "Definimos $u=\\csc x$ y por tanto $du=-\\csc x\\cot x\\,dx$. El signo menos queda fuera de la integral; el factor restante se convierte en $u^2(u^2-1)$.",
+                  math: "\\int\\csc^3x\\cot^3x\\,dx=-\\int u^2(u^2-1)\\,du=-\\int(u^4-u^2)\\,du",
+                  formulaRef: 12,
+                },
+                {
+                  title: "Paso 4: Integrar las potencias y regresar a $x$",
+                  desc: "Integramos término a término con la regla de potencias. Finalmente sustituimos $u=\\csc x$. La respuesta es válida en cualquier intervalo donde $\\sin x\\ne0$.",
+                  math: "\\mathbf{-\\frac{u^5}{5}+\\frac{u^3}{3}+C=\\frac{\\csc^3x}{3}-\\frac{\\csc^5x}{5}+C}",
+                  formulaRef: 12,
+                },
+                {
+                  title: "Paso 5: Comprobar el resultado",
+                  desc: "Al derivar, obtenemos $-\\csc^3x\\cot x+\\csc^5x\\cot x=\\csc^3x\\cot x(\\csc^2x-1)$. La identidad $\\csc^2x-1=\\cot^2x$ confirma que resulta el integrando original.",
+                  math: "\\frac{d}{dx}\\left(\\frac{\\csc^3x}{3}-\\frac{\\csc^5x}{5}\\right)=\\csc^3x\\cot^3x",
+                  formulaRef: 21,
+                },
+              ],
+            },
+            {
+              id: "8d",
+              label: "2",
+              tex: "\\int_1^3(e^x-1)\\,dx",
+              trick: "Interpretar la integral definida como área y aplicar el TFC",
+              hint: "En $[1,3]$, $e^x-1>0$. El área pedida es la región entre esa curva y el eje $x$.",
+              figure: `
+                <svg viewBox="0 0 480 290" role="img" aria-labelledby="exam8d-title exam8d-desc" class="mx-auto w-full max-w-2xl">
+                  <title id="exam8d-title">Región bajo y igual a e elevado a x menos uno entre x igual a uno y tres</title>
+                  <desc id="exam8d-desc">La curva exponencial está sobre el eje x en el intervalo de uno a tres. La región entre la curva, el eje x y las rectas verticales x igual a uno y x igual a tres está sombreada.</desc>
+                  <path d="M92 242 L92 222 C145 216 199 199 245 170 C296 137 344 96 390 58 L390 242 Z" fill="#6366f1" fill-opacity=".28"/>
+                  <path d="M92 222 C145 216 199 199 245 170 C296 137 344 96 390 58" fill="none" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M55 242 H425 M92 260 V42" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                  <path d="M92 242 V222 M390 242 V58" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 5"/>
+                  <text x="390" y="46" fill="#e2e8f0" font-size="14">y = eˣ − 1</text>
+                  <text x="83" y="263" fill="#cbd5e1" font-size="13">1</text>
+                  <text x="385" y="263" fill="#cbd5e1" font-size="13">3</text>
+                  <text x="417" y="260" fill="#cbd5e1" font-size="13">x</text>
+                  <text x="77" y="50" fill="#cbd5e1" font-size="13">y</text>
+                  <text x="205" y="230" fill="#e0e7ff" font-size="13">área = integral</text>
+                </svg>`,
+              steps: [
+                {
+                  title: "Paso 1: Leer la integral como una región",
+                  desc: "La integral definida representa área con signo. En todo el intervalo $[1,3]$, $e^x>1$, de modo que $e^x-1$ es positiva y la integral coincide con el área geométrica entre la curva y el eje $x$. La figura muestra también los límites verticales.",
+                  math: "A=\\int_1^3(e^x-1)\\,dx",
+                  formulaRef: 34,
+                },
+                {
+                  title: "Paso 2: Encontrar una antiderivada",
+                  desc: "Integramos cada término: una antiderivada de $e^x$ es $e^x$, y una antiderivada de $-1$ es $-x$. Comprobación: $\\frac{d}{dx}(e^x-x)=e^x-1$.",
+                  math: "F(x)=e^x-x",
+                  formulaRef: 34,
+                },
+                {
+                  title: "Paso 3: Aplicar el teorema fundamental",
+                  desc: "Evaluamos la antiderivada en el límite superior y restamos su valor en el límite inferior. No se agrega $C$ porque las constantes se cancelarían al restar.",
+                  math: "\\left[e^x-x\\right]_1^3=(e^3-3)-(e^1-1)",
+                  formulaRef: 34,
+                },
+                {
+                  title: "Paso 4: Simplificar e interpretar el resultado",
+                  desc: "Distribuimos correctamente el signo de la segunda pareja: $-(e-1)=-e+1$. El área es positiva, como ya anticipamos por la posición de la curva.",
+                  math: "\\mathbf{A=e^3-e-2\\approx15.367\\;u^2}",
+                  formulaRef: 34,
+                },
+              ],
+            },
+            {
+              id: "8e",
+              label: "3",
+              tex: "f(x)=6x-x^2,\\qquad g(x)=x^2-2x",
+              trick: "Intersecciones y diferencia entre curva superior e inferior",
+              hint: "Iguala las funciones para hallar los extremos de la región. Luego verifica cuál queda arriba antes de restar.",
+              figure: `
+                <svg viewBox="0 0 480 340" role="img" aria-labelledby="exam8e-title exam8e-desc" class="mx-auto w-full max-w-2xl">
+                  <title id="exam8e-title">Región acotada por f de x igual a seis x menos x al cuadrado y g de x igual a x al cuadrado menos dos x</title>
+                  <desc id="exam8e-desc">Las parábolas se intersectan en los puntos cero, cero y cuatro, ocho. Entre esos puntos f está arriba de g y la región comprendida entre ambas está sombreada.</desc>
+                  <path d="M100 280 C140 190 180 120 220 120 C260 120 300 100 340 120 C300 210 260 280 220 280 C180 280 140 300 100 280 Z" fill="#6366f1" fill-opacity=".3"/>
+                  <path d="M45 280 H430 M100 320 V35" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                  <path d="M100 280 C140 190 180 120 220 120 C260 120 300 100 340 120" fill="none" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M100 280 C140 300 180 280 220 280 C260 280 300 210 340 120" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="100" cy="280" r="4" fill="#fff"/>
+                  <circle cx="340" cy="120" r="4" fill="#fff"/>
+                  <path d="M100 276 V284 M340 276 V284" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="375" y="133" fill="#93c5fd" font-size="14">f(x)</text>
+                  <text x="362" y="184" fill="#fcd34d" font-size="14">g(x)</text>
+                  <text x="73" y="307" fill="#e2e8f0" font-size="12">(0, 0)</text>
+                  <text x="296" y="106" fill="#e2e8f0" font-size="12">(4, 8)</text>
+                  <text x="336" y="300" fill="#cbd5e1" font-size="12">4</text>
+                  <text x="418" y="297" fill="#cbd5e1" font-size="13">x</text>
+                  <text x="82" y="45" fill="#cbd5e1" font-size="13">y</text>
+                  <text x="205" y="255" fill="#e0e7ff" font-size="13">región</text>
+                </svg>`,
+              steps: [
+                {
+                  title: "Paso 1: Encontrar las intersecciones",
+                  desc: "Los puntos donde empieza y termina la región cumplen $f(x)=g(x)$. Igualamos las expresiones, pasamos todo a un lado y factorizamos. Las raíces $x=0$ y $x=4$ son los límites de integración.",
+                  math: "6x-x^2=x^2-2x\\implies 8x-2x^2=0\\implies 2x(4-x)=0\\implies x=0,4",
+                  formulaRef: 36,
+                },
+                {
+                  title: "Paso 2: Decidir cuál curva es superior",
+                  desc: "Comparamos las funciones en un punto interior, por ejemplo $x=2$: $f(2)=8$ y $g(2)=0$. Por tanto, en la región la curva superior es $f$ y la inferior es $g$; la figura muestra las dos intersecciones y el recinto.",
+                  math: "f(x)-g(x)=(6x-x^2)-(x^2-2x)=8x-2x^2",
+                  formulaRef: 36,
+                },
+                {
+                  title: "Paso 3: Construir la integral del área",
+                  desc: "Al integrar respecto de $x$, cada franja vertical tiene altura curva superior menos curva inferior. Usamos los límites hallados en el paso 1 y conservamos ese orden para que las alturas sean positivas.",
+                  math: "A=\\int_0^4[f(x)-g(x)]\\,dx=\\int_0^4(8x-2x^2)\\,dx",
+                  formulaRef: 36,
+                },
+                {
+                  title: "Paso 4: Integrar y evaluar",
+                  desc: "Una antiderivada de $8x-2x^2$ es $4x^2-\\frac23x^3$. Evaluamos primero en $4$ y luego restamos el valor en $0$.",
+                  math: "\\left[4x^2-\\frac23x^3\\right]_0^4=\\left(64-\\frac{128}{3}\\right)-0=\\frac{64}{3}",
+                  formulaRef: 36,
+                },
+                {
+                  title: "Paso 5: Presentar el área",
+                  desc: "El resultado es positivo y corresponde al área total encerrada por las dos curvas entre sus puntos de intersección.",
+                  math: "\\mathbf{A=\\frac{64}{3}\\;u^2}",
+                  formulaRef: 36,
+                },
+              ],
+            },
+          ],
+        },
       ];
 
       // Recommended video resources for the listed techniques
@@ -1685,6 +1917,29 @@
           title: "Área entre curvas respecto de y | Cálculo Integral",
           url: "https://www.youtube.com/watch?v=xDzZXV9Xa2A",
         },
+        completingSquareRootExample: {
+          title:
+            "Completar el cuadrado en integrales con raíz de 2x − x² (ejemplo relacionado)",
+          url: "https://www.youtube.com/watch?v=qezng839bxg",
+        },
+        partialFractionsQuadraticExample: {
+          title:
+            "Fracciones parciales con denominador x³ + 4x (ejemplo similar; explicación en inglés)",
+          url: "https://www.youtube.com/watch?v=Bgku3WZJNUA",
+        },
+        cosecantCotangentExactExample: {
+          title:
+            "Integral exacta de cot³(x)csc³(x) por sustitución (explicación en inglés)",
+          url: "https://www.youtube.com/watch?v=4Xy0pgINrYE",
+        },
+        definiteExponentialArea: {
+          title: "Integral definida y área bajo una curva exponencial",
+          url: "https://www.youtube.com/watch?v=vH3C9oqVVMQ",
+        },
+        areaBetweenParabolas: {
+          title: "Integral definida: área entre parábolas",
+          url: "https://www.youtube.com/watch?v=tGuostT1vE0",
+        },
       };
 
       const RECOMMENDED_VIDEOS_BY_EXERCISE = {
@@ -1713,6 +1968,11 @@
         "7a": ["areaBetweenCurves"],
         "7b": ["horizontalAreaBetweenCurves"],
         "7c": ["areaBetweenCurves"],
+        "8a": ["completingSquareRootExample"],
+        "8b": ["partialFractionsQuadraticExample"],
+        "8c": ["cosecantCotangentExactExample"],
+        "8d": ["definiteExponentialArea", "definiteIntegralIntro"],
+        "8e": ["areaBetweenParabolas", "areaBetweenCurves"],
       };
 
       // QUIZ DATA
@@ -1976,6 +2236,151 @@
             },
           ],
         },
+        {
+          math: "\\int\\frac{x}{\\sqrt{2x-x^2}}\\,dx",
+          options: [
+            {
+              text: "$\\arcsin(x-1)-\\sqrt{2x-x^2}+C$",
+              correct: true,
+              explain:
+                "Correcto. Separa $x=(x-1)+1$: el primer término integra a $-\\sqrt{2x-x^2}$ y el segundo a $\\arcsin(x-1)$.",
+            },
+            {
+              text: "$\\arcsin(x)-\\sqrt{2x-x^2}+C$",
+              correct: false,
+              explain:
+                "El arco seno debe recibir $x-1$, porque $2x-x^2=1-(x-1)^2$.",
+            },
+            {
+              text: "$\\sqrt{2x-x^2}+C$",
+              correct: false,
+              explain:
+                "La derivada de la raíz por sí sola no produce el numerador completo; se necesita separar también el término que da arco seno.",
+            },
+            {
+              text: "$\\arcsin(x-1)+\\sqrt{2x-x^2}+C$",
+              correct: false,
+              explain:
+                "El término con la raíz lleva signo negativo porque $d(2x-x^2)=-2(x-1)dx$.",
+            },
+          ],
+        },
+        {
+          math: "\\frac{2x^2+x-8}{x(x^2+4)}",
+          options: [
+            {
+              text: "$\\frac{A}{x}+\\frac{Bx+C}{x^2+4}$",
+              correct: true,
+              explain:
+                "Correcto. El factor lineal lleva constante y el cuadrático irreducible lleva numerador lineal.",
+            },
+            {
+              text: "$\\frac{A}{x}+\\frac{B}{x^2+4}$",
+              correct: false,
+              explain:
+                "Sobre un factor cuadrático irreducible se requiere un numerador de grado menor, es decir, lineal.",
+            },
+            {
+              text: "$\\frac{A}{x^2}+\\frac{B}{x+4}$",
+              correct: false,
+              explain:
+                "La factorización correcta del denominador es $x(x^2+4)$, no $x^2(x+4)$.",
+            },
+            {
+              text: "$\\frac{A}{x}+\\frac{B}{x^2-4}$",
+              correct: false,
+              explain:
+                "El denominador contiene $x^2+4$, que no es $x^2-4$ y no se factoriza en factores lineales reales.",
+            },
+          ],
+        },
+        {
+          math: "\\int\\csc^3x\\cot^3x\\,dx",
+          options: [
+            {
+              text: "$u=\\csc x$ y $du=-\\csc x\\cot x\\,dx$",
+              correct: true,
+              explain:
+                "Correcto. Ese diferencial aparece como factor en el integrando; la identidad $\\cot^2x=\\csc^2x-1$ convierte el resto en potencias de $u$.",
+            },
+            {
+              text: "$u=\\cot x$ y $du=\\csc^2x\\,dx$",
+              correct: false,
+              explain:
+                "La derivada de $\\cot x$ es $-\\csc^2x$, no $+\\csc^2x$, y no coincide directamente con el factor reservado.",
+            },
+            {
+              text: "$u=\\csc^3x$ y $du=3\\csc^2x\\cot x\\,dx$",
+              correct: false,
+              explain:
+                "La derivada de $\\csc^3x$ incluye un signo negativo y un factor 3; no es el cambio más directo para aprovechar el patrón.",
+            },
+            {
+              text: "$u=\\sin x$ y $du=\\cos x\\,dx$",
+              correct: false,
+              explain:
+                "El integrando está expresado en cosecante y cotangente, y no contiene un factor $\\cos x\\,dx$ que facilite ese cambio.",
+            },
+          ],
+        },
+        {
+          math: "\\int_1^3(e^x-1)\\,dx",
+          options: [
+            {
+              text: "$e^3-e-2$",
+              correct: true,
+              explain:
+                "Correcto. Una primitiva es $e^x-x$; al evaluar entre 1 y 3 queda $(e^3-3)-(e-1)$.",
+            },
+            {
+              text: "$e^3-e+2$",
+              correct: false,
+              explain:
+                "Al restar el valor inferior se obtiene $-(e-1)=-e+1$, no $-e-1$.",
+            },
+            {
+              text: "$e^3-e$",
+              correct: false,
+              explain:
+                "Falta integrar el término $-1$, cuya primitiva es $-x$ y aporta $-2$ al evaluar el intervalo.",
+            },
+            {
+              text: "$e^3-3$",
+              correct: false,
+              explain:
+                "Eso solo evalúa la primitiva en el límite superior; todavía hay que restar su valor en $x=1$.",
+            },
+          ],
+        },
+        {
+          math: "f(x)=6x-x^2,\\qquad g(x)=x^2-2x",
+          options: [
+            {
+              text: "$A=\\int_0^4[f(x)-g(x)]\\,dx=\\frac{64}{3}$",
+              correct: true,
+              explain:
+                "Correcto. Las intersecciones son $0$ y $4$; en $x=2$, $f$ está arriba de $g$, así que se integra superior menos inferior.",
+            },
+            {
+              text: "$A=\\int_0^4[g(x)-f(x)]\\,dx=\\frac{64}{3}$",
+              correct: false,
+              explain:
+                "Ese orden produce una integral negativa; en $x=2$, $g(2)=0$ y $f(2)=8$.",
+            },
+            {
+              text: "$A=\\int_{-2}^{6}[f(x)-g(x)]\\,dx$",
+              correct: false,
+              explain:
+                "Los límites deben ser las abscisas de intersección. Resolver $f=g$ da $x=0$ y $x=4$.",
+            },
+            {
+              text: "$A=\\int_0^4[f(x)+g(x)]\\,dx$",
+              correct: false,
+              explain:
+                "El área encerrada usa la diferencia vertical entre curvas, no su suma.",
+            },
+          ],
+        },
       ];
 
       // STATE VARIABLES
@@ -2212,7 +2617,10 @@
           })
           .join("");
 
-        container.innerHTML = `${renderRecommendedVideos(ex.id)}${stepMarkup}`;
+        const figureMarkup = ex.figure
+          ? `<figure class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-3 sm:p-4">${ex.figure}</figure>`
+          : "";
+        container.innerHTML = `${renderRecommendedVideos(ex.id)}${figureMarkup}${stepMarkup}`;
 
         lucide.createIcons();
         triggerMathJax();
